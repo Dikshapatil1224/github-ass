@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 500px;
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            background-color: #e6ffe6;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>User Registration Form</h2>
+
+        <form id="registerForm">
+
+            <!-- Personal Details -->
+
+            <label>First Name</label>
+            <input type="text" id="fname" required>
+
+            <label>Last Name</label>
+            <input type="text" id="lname" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Password</label>
+            <input type="password" id="password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" id="cpassword" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="mobile" required>
+
+            <label>Date of Birth</label>
+            <input type="date" id="dob">
+
+            <label>Age</label>
+            <input type="number" id="age">
+
+            <!-- Gender -->
+
+            <div class="radio-group">
+
+                <label>Gender</label><br>
+
+                <input type="radio" name="gender" value="Male"> Male
+
+                <input type="radio" name="gender" value="Female"> Female
+
+                <input type="radio" name="gender" value="Other"> Other
+
+            </div>
+
+            <!-- Course -->
+
+            <label>Course</label>
+
+            <select id="course">
+
+                <option>BCA</option>
+                <option>BSc IT</option>
+                <option>BTech IT</option>
+                <option>MCA</option>
+                <option>MBA</option>
+
+            </select>
+
+            <!-- Department -->
+
+            <label>Department</label>
+
+            <select id="department">
+
+                <option>Information Technology</option>
+                <option>Computer Engineering</option>
+                <option>Mechanical</option>
+                <option>Electronics</option>
+
+            </select>
+
+            <!-- Hobbies -->
+
+            <div class="checkbox-group">
+
+                <label>Hobbies</label><br>
+
+                <input type="checkbox" value="Reading"> Reading
+
+                <input type="checkbox" value="Music"> Music
+
+                <input type="checkbox" value="Sports"> Sports
+
+                <input type="checkbox" value="Traveling"> Traveling
+
+            </div>
+
+            <!-- Address -->
+
+            <label>Address</label>
+            <textarea id="address"></textarea>
+
+            <label>City</label>
+            <input type="text" id="city">
+
+            <label>State</label>
+            <input type="text" id="state">
+
+            <label>Country</label>
+            <input type="text" id="country">
+
+            <label>Pincode</label>
+            <input type="number" id="pincode">
+
+            <!-- Education -->
+
+            <label>10th Percentage</label>
+            <input type="number" id="tenth">
+
+            <label>12th Percentage</label>
+            <input type="number" id="twelfth">
+
+            <!-- Skills -->
+
+            <label>Skills</label>
+            <input type="text" id="skills" placeholder="HTML, CSS, JavaScript">
+
+            <!-- Website -->
+
+            <label>Website</label>
+            <input type="url" id="website">
+
+            <!-- LinkedIn -->
+
+            <label>LinkedIn Profile</label>
+            <input type="url" id="linkedin">
+
+            <!-- Resume Upload -->
+
+            <label>Upload Resume</label>
+            <input type="file" id="resume">
+
+            <!-- Color -->
+
+            <label>Favorite Color</label>
+            <input type="color" id="color">
+
+            <!-- Time -->
+
+            <label>Preferred Time</label>
+            <input type="time" id="time">
+
+            <!-- Submit -->
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <!-- Result -->
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        document.getElementById("registerForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Get values
+
+            let fname = document.getElementById("fname").value;
+            let lname = document.getElementById("lname").value;
+            let email = document.getElementById("email").value;
+            let mobile = document.getElementById("mobile").value;
+            let age = document.getElementById("age").value;
+            let city = document.getElementById("city").value;
+            let state = document.getElementById("state").value;
+            let country = document.getElementById("country").value;
+            let course = document.getElementById("course").value;
+            let department = document.getElementById("department").value;
+            let skills = document.getElementById("skills").value;
+
+            // Gender
+
+            let gender = document.querySelector('input[name="gender"]:checked');
+
+            gender = gender ? gender.value : "Not Selected";
+
+            // Hobbies
+
+            let hobbies = [];
+
+            document.querySelectorAll('input[type="checkbox"]:checked')
+            .forEach(function(hobby) {
+
+                hobbies.push(hobby.value);
+
+            });
+
+            // Display Result
+
+            document.getElementById("result").innerHTML =
+
+                "<h3>Registration Successful</h3>" +
+
+                "<p><b>Full Name:</b> " + fname + " " + lname + "</p>" +
+
+                "<p><b>Email:</b> " + email + "</p>" +
+
+                "<p><b>Mobile:</b> " + mobile + "</p>" +
+
+                "<p><b>Age:</b> " + age + "</p>" +
+
+                "<p><b>Gender:</b> " + gender + "</p>" +
+
+                "<p><b>Course:</b> " + course + "</p>" +
+
+                "<p><b>Department:</b> " + department + "</p>" +
+
+                "<p><b>Hobbies:</b> " + hobbies.join(", ") + "</p>" +
+
+                "<p><b>City:</b> " + city + "</p>" +
+
+                "<p><b>State:</b> " + state + "</p>" +
+
+                "<p><b>Country:</b> " + country + "</p>" +
+
+                "<p><b>Skills:</b> " + skills + "</p>";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
